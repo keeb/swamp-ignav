@@ -36,6 +36,8 @@ Prices are approximate. The booking page has the current one.
 
 ### search_legs
 
+Replace the example dates with a future Monday and the following Tuesday.
+
 ```yaml
 legs:
   - {
@@ -78,8 +80,8 @@ results page (`specificity`).
 
 ## Setup
 
-Ignav gives 1,000 free requests with no card, then bills $2 per 1,000 successful
-requests. Each leg searched and each booking lookup is one request.
+The first 1,000 successful requests are free with no card required. Paid rates
+start at $2 per 1,000. Each leg searched and each booking lookup is one request.
 
 ```bash
 swamp vault create local_encryption ignav
@@ -89,8 +91,9 @@ swamp model create @keeb/ignav ignav
 # globalArguments:
 #   apiKey: ${{ vault.get(ignav, apiKey) }}
 
+# Use today's UTC date for SFO, or enter a future date in YYYY-MM-DD format.
 swamp model method run ignav search \
-  --input origin=SFO --input destination=BOS --input date=2026-11-23 \
+  --input origin=SFO --input destination=BOS --input "date=$(date -u +%F)" \
   --input 'airlines=["UA"]' --input maxStops=0 --input label=out
 
 swamp data query 'behavior("ignav") && name == "out"' --select attributes.options
